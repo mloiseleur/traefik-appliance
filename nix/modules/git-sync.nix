@@ -16,7 +16,7 @@ in
     wants = [ "network-online.target" ];
     unitConfig.ConditionPathExists = "/var/lib/appliance/git-sync.env";
     path = [
-      pkgs.git
+      pkgs.gitMinimal
       pkgs.openssh
     ];
     environment = {

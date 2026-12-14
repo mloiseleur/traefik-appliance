@@ -29,3 +29,28 @@ The release image booted in QEMU with KVM, a virtio-scsi disk, a config drive
 on an IDE CD-ROM and legacy BIOS. The console showed the host name of the
 user-data, `appliance: identity ssh-ed25519 ...` and
 `appliance: parameters applied`. growpart and the root file system resize ran.
+
+## Size
+
+Date: 2026-12-14.
+
+The image went from 681 MiB to 604 MiB:
+
+- `profiles/minimal.nix` removes man-db, fontconfig and shared-mime-info.
+- git-sync uses `gitMinimal`.
+- The platform module removes the kernel modules of hardware that a VM does
+  not have: 144 MB to 71 MB. The modules are xz files, so the qcow2
+  compression does not make them smaller.
+
+What did not work:
+
+- `profiles/perlless.nix` disables GRUB. The image then has no boot loader.
+- Without that profile, Perl stays: the toplevel keeps a reference to the
+  GRUB install script. `userborn` and the `/etc` overlay then save nothing.
+
+The largest parts that stay, compressed: the binaries (134 MB), Python for
+cloud-init (73 MB), the kernel modules (66 MB) and the initrd (29 MB).
+
+If a VM does not find a disk or a NIC, examine the `drop` list in
+`nix/platforms/nutanix.nix`. The VM tests import only `nix/modules`, so they
+do not use this list.

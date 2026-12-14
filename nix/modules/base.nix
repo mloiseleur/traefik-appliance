@@ -1,10 +1,15 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  modulesPath,
+  ...
+}:
+{
+  imports = [ "${modulesPath}/profiles/minimal.nix" ];
+
   system.stateVersion = "26.11";
 
   nix.enable = false;
-  documentation.enable = false;
-  environment.defaultPackages = [ ];
   environment.systemPackages = [
     pkgs.curl
     pkgs.jq
